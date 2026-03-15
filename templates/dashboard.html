@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>CarBazaar Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+margin:0;
+padding:20px;
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:white;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+}
+
+.city-select select{
+padding:8px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+gap:20px;
+margin-top:30px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0px 3px 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.card img{
+width:100%;
+height:150px;
+object-fit:contain;
+}
+
+.price{
+color:green;
+font-weight:bold;
+}
+
+.logout{
+background:red;
+color:white;
+padding:8px 15px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="logo">CarBazaar</div>
+
+<div class="city-select">
+
+<form method="GET" action="/dashboard">
+
+<select name="city" onchange="this.form.submit()">
+
+<option value="all">All Cities</option>
+<option value="mumbai">Mumbai</option>
+<option value="pune">Pune</option>
+<option value="newdelhi">New Delhi</option>
+<option value="delhincr">Delhi NCR</option>
+<option value="bangalore">Bangalore</option>
+
+</select>
+
+</form>
+
+</div>
+
+<div>
+Hi {{username}}
+
+<a href="/logout">
+<button class="logout">Logout</button>
+</a>
+
+</div>
+
+</div>
+
+<div class="container">
+
+{% for car in cars %}
+
+<div class="card">
+
+{% if car.image == "N/A" or car.image == "" %}
+
+<a href="{{car.link}}" target="_blank">
+<img src="https://cdn-icons-png.flaticon.com/512/3202/3202926.png">
+</a>
+
+{% else %}
+
+<a href="{{car.link}}" target="_blank">
+<img src="{{car.image}}">
+</a>
+
+{% endif %}
+
+<h3>{{car.name}}</h3>
+
+<p><b>Fuel:</b> {{car.fuel}}</p>
+
+<p><b>Transmission:</b> {{car.transmission}}</p>
+
+<p><b>KMs:</b> {{car.kilometer}}</p>
+
+<p><b>Location:</b> {{car.location}}</p>
+
+<p>{{car.emi}}</p>
+
+<p class="price">{{car.price}}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

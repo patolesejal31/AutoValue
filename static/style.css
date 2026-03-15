@@ -1,0 +1,94 @@
+body{
+font-family: 'Segoe UI', sans-serif;
+background: linear-gradient(135deg,#141e30,#243b55);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:0;
+}
+
+/* card */
+
+.card{
+background: rgba(255,255,255,0.1);
+backdrop-filter: blur(15px);
+padding:40px;
+border-radius:15px;
+width:380px;
+color:white;
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+/* heading */
+
+.card h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+/* inputs */
+
+input,select{
+width:100%;
+padding:12px;
+margin:8px 0;
+border-radius:6px;
+border:none;
+outline:none;
+}
+
+/* button */
+
+button{
+width:100%;
+padding:12px;
+background:#27ae60;
+border:none;
+border-radius:6px;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#2ecc71;
+transform:scale(1.03);
+}
+
+/* messages */
+
+.error{
+color:#ff7675;
+text-align:center;
+}
+
+.success{
+color:#55efc4;
+text-align:center;
+}
+
+/* links */
+
+a{
+color:#74b9ff;
+text-decoration:none;
+}
+
+.center{
+text-align:center;
+margin-top:10px;
+}
+
+/* dashboard */
+
+.dashboard{
+background:white;
+padding:40px;
+border-radius:12px;
+width:600px;
+color:#333;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+text-align:center;
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Reset Password</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+<script src="/static/script.js"></script>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>🔐 Reset Password</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% for category,message in messages %}
+<p class="{{category}}">{{message}}</p>
+{% endfor %}
+{% endwith %}
+
+<form method="POST">
+
+<input type="password"
+id="password"
+name="password"
+placeholder="New Password"
+onkeyup="checkPassword()"
+required>
+
+<p id="strength"></p>
+
+<input type="password"
+id="confirm"
+name="confirm"
+placeholder="Confirm Password"
+onkeyup="confirmPassword()"
+required>
+
+<p id="match"></p>
+
+<button type="submit">
+Update Password
+</button>
+
+</form>
+
+<div class="center">
+
+<a href="/">Back to Login</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
