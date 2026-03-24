@@ -1,68 +1,77 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-
-<title>AutoValue Signup</title>
-
-<link rel="stylesheet" href="/static/style.css">
-
-<script src="/static/script.js"></script>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | AutoValue</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='favicon-16x16.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
 </head>
+<body class="auth-page">
 
-<body>
+    <div class="auth-card" style="max-width: 500px;">
+        <h2>Create Account</h2>
+        <p style="text-align:center; color:#bdc3c7; margin-bottom:20px;">Join our community today</p>
 
-<div class="card">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="{{ category }}" style="text-align: center; margin-bottom: 20px;">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
 
-<h2>Create Account</h2>
+        <form method="POST" action="/signup">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" name="username" placeholder="Username" required>
+                </div>
 
-<form method="POST">
+                <div class="form-group">
+                    <label>Email ID</label>
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
 
-<input type="text" name="username" placeholder="Username" required>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
 
-<input type="email" name="email" placeholder="Email" required>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" name="confirm" placeholder="Confirm" required>
+                </div>
 
-<input type="password"
-id="password"
-name="password"
-placeholder="Password"
-onkeyup="checkPassword()"
-required>
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" name="age" placeholder="Age" required>
+                </div>
 
-<p id="strength"></p>
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select name="gender" required>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
 
-<input type="password"
-id="confirm"
-name="confirm"
-placeholder="Confirm Password"
-onkeyup="confirmPassword()"
-required>
+            <div class="form-group">
+                <label>Location (City)</label>
+                <input type="text" name="location" placeholder="City" required>
+            </div>
 
-<p id="match"></p>
+            <button type="submit" class="btn-primary">Sign Up Now</button>
+        </form>
 
-<input type="text" name="age" placeholder="Age">
-
-<select name="gender">
-<option>Male</option>
-<option>Female</option>
-<option>Other</option>
-</select>
-
-<input type="text" name="location" placeholder="Location">
-
-<button type="submit">Sign Up</button>
-
-</form>
-
-<div class="center">
-
-<a href="/">Back to Login</a>
-
-</div>
-
-</div>
+        <div class="auth-links">
+            Already have an account? <a href="/">Login</a>
+        </div>
+    </div>
 
 </body>
-
 </html>

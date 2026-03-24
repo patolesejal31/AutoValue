@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Cars | AutoValue</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='favicon-16x16.png') }}">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body style="background: #f8f9fa;">
+
+    <nav class="navbar">
+        <a href="/dashboard" class="logo" style="text-decoration:none;">
+            <i class="fas fa-car-side"></i> Auto<span>Value</span>
+        </a>
+        <div class="user-info">
+            <a href="/dashboard" style="color: var(--primary); font-weight: 600; text-decoration:none;">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <div class="main-container compare-container">
+        
+        <h1 style="margin-bottom: 30px; color: var(--secondary); text-align: center;">Car Comparison Analysis</h1>
+
+        <table class="compare-table">
+            <thead>
+                <tr>
+                    <th class="feature-label">Feature</th>
+                    {% for car in cars %}
+                    <th class="car-header">
+                        {% if car.image == "N/A" or car.image == "" %}
+                            <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=500" alt="Car Placeholder">
+                        {% else %}
+                            <img src="{{ car.image }}" alt="{{ car.name }}" onerror="this.src='https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=500'">
+                        {% endif %}
+                        <h3>{{ car.name }}</h3>
+                        <p style="font-size: 0.9rem; color: #7f8c8d;">{{ car.city_name }}</p>
+                    </th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="feature-label"><i class="fas fa-tag"></i> Market Price</td>
+                    {% for car in cars %}
+                    <td style="font-size: 1.25rem; font-weight: 800; color: var(--primary-dark);">{{ car.price }}</td>
+                    {% endfor %}
+                </tr>
+                <tr>
+                    <td class="feature-label"><i class="fas fa-chart-line"></i> AutoValue Estimate</td>
+                    {% for car in cars %}
+                    <td>
+                        <div class="autovalue-badge">Estimated Fair Value</div>
+                        <div style="font-size: 1.1rem; font-weight: 700; color: #e65100;">{{ car.autovalue_price }}</div>
+                    </td>
+                    {% endfor %}
+                </tr>
+                <tr>
+                    <td class="feature-label"><i class="fas fa-balance-scale"></i> Market Rating</td>
+                    {% for car in cars %}
+                    <td>
+                        <span class="price-diff {{ car.status_cls }}" style="font-size: 1rem; padding: 5px 12px; border-radius: 15px; background: #f1f2f6;">
+                            <i class="fas fa-check-circle"></i> {{ car.status }}
+                        </span>
+                    </td>
+                    {% endfor %}
+                </tr>
+                <tr>
+                    <td class="feature-label"><i class="fas fa-gauge"></i> Kilometers</td>
+                    {% for car in cars %}
+                    <td>{{ car.kilometer }}</td>
+                    {% endfor %}
+                </tr>
+                <tr>
+                    <td class="feature-label"><i class="fas fa-gas-pump"></i> Fuel Type</td>
+                    {% for car in cars %}
+                    <td>{{ car.fuel }}</td>
+                    {% endfor %}
+                </tr>
+                <tr>
+                    <td class="feature-label"><i class="fas fa-cog"></i> Transmission</td>
+                    {% for car in cars %}
+                    <td>{{ car.transmission }}</td>
+                    {% endfor %}
+                </tr>
+                 <tr>
+                    <td class="feature-label"><i class="fas fa-location-dot"></i> Exact Location</td>
+                    {% for car in cars %}
+                    <td>{{ car.location }}</td>
+                    {% endfor %}
+                </tr>
+                <tr>
+                    <td class="feature-label"><i class="fas fa-external-link-alt"></i> Original Listing</td>
+                    {% for car in cars %}
+                    <td>
+                        <a href="{{ car.link }}" target="_blank">
+                            <button class="compare-btn" style="padding: 8px 15px; font-size: 0.85rem;">View on Cars24</button>
+                        </a>
+                    </td>
+                    {% endfor %}
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Visual Summary -->
+        <div style="margin-top: 50px; background: white; padding: 30px; border-radius: 15px; box-shadow: var(--shadow); text-align: center;">
+            <h2 style="color: var(--secondary); margin-bottom: 20px;">Why use AutoValue?</h2>
+            <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px;">
+                <div style="max-width: 300px;">
+                    <i class="fas fa-brain" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;"></i>
+                    <h3 style="margin-bottom: 10px;">Smart ML Prediction</h3>
+                    <p style="font-size: 0.9rem; color: #636e72;">Our algorithms analyze thousands of listings to determine the actual fair market value.</p>
+                </div>
+                <div style="max-width: 300px;">
+                    <i class="fas fa-shield-alt" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;"></i>
+                    <h3 style="margin-bottom: 10px;">Transparency</h3>
+                    <p style="font-size: 0.9rem; color: #636e72;">Know if you're overpaying before you visit the dealer or the seller.</p>
+                </div>
+                <div style="max-width: 300px;">
+                    <i class="fas fa-money-bill-wave" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;"></i>
+                    <h3 style="margin-bottom: 10px;">Better Negotiations</h3>
+                    <p style="font-size: 0.9rem; color: #636e72;">Use AutoValue estimates to negotiate a better price for your next car.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

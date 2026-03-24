@@ -1,49 +1,40 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-
-<title>Forgot Password - AutoValue</title>
-
-<link rel="stylesheet" href="/static/style.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Account | AutoValue</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='favicon-16x16.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
 </head>
+<body class="auth-page">
 
-<body>
+    <div class="auth-card">
+        <h2>Recover</h2>
+        <p style="text-align:center; color:#bdc3c7; margin-bottom:20px;">Forgot your password?</p>
 
-<div class="card">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="{{ category }}" style="text-align: center; margin-bottom: 20px;">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
 
-<h2>🔑 Forgot Password</h2>
+        <form method="POST" action="/forgot">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Enter username" required>
+            </div>
 
-<p class="center">Enter your username to reset your password</p>
+            <button type="submit" class="btn-primary">Find Account</button>
+        </form>
 
-{% with messages = get_flashed_messages(with_categories=true) %}
-{% for category,message in messages %}
-<p class="{{category}}">{{message}}</p>
-{% endfor %}
-{% endwith %}
-
-<form method="POST">
-
-<input type="text" 
-name="username" 
-placeholder="Enter your username"
-required>
-
-<button type="submit">
-Reset Password
-</button>
-
-</form>
-
-<div class="center">
-
-<a href="/">Back to Login</a>
-
-</div>
-
-</div>
+        <div class="auth-links">
+            <a href="/">Back to Login</a>
+        </div>
+    </div>
 
 </body>
-
 </html>

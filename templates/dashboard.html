@@ -1,151 +1,175 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-<title>CarBazaar Dashboard</title>
-
-<style>
-
-body{
-font-family:Arial;
-background:#f4f4f4;
-margin:0;
-padding:20px;
-}
-
-.navbar{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:15px 40px;
-background:white;
-box-shadow:0 2px 8px rgba(0,0,0,0.1);
-}
-
-.logo{
-font-size:22px;
-font-weight:bold;
-}
-
-.city-select select{
-padding:8px;
-border-radius:5px;
-border:1px solid #ccc;
-}
-
-.container{
-display:grid;
-grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
-gap:20px;
-margin-top:30px;
-}
-
-.card{
-background:white;
-padding:15px;
-border-radius:10px;
-box-shadow:0px 3px 10px rgba(0,0,0,0.1);
-text-align:center;
-}
-
-.card img{
-width:100%;
-height:150px;
-object-fit:contain;
-}
-
-.price{
-color:green;
-font-weight:bold;
-}
-
-.logout{
-background:red;
-color:white;
-padding:8px 15px;
-border:none;
-border-radius:5px;
-cursor:pointer;
-}
-
-</style>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AutoValue Car Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='favicon-16x16.png') }}">
+    <style>
+        /* Specific overrides or local styles if needed */
+    </style>
 </head>
-
 <body>
 
-<div class="navbar">
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-car-side"></i> Auto<span>Value</span>
+        </div>
 
-<div class="logo">CarBazaar</div>
+        <div class="city-selector">
+            <form action="/dashboard" method="GET" id="cityForm">
+                <select name="city" onchange="document.getElementById('cityForm').submit()">
+                    <option value="all" {% if current_city == 'all' %}selected{% endif %}>All Cities</option>
+                    {% for key, config in cities.items() %}
+                        <option value="{{ key }}" {% if current_city == key %}selected{% endif %}>{{ config.name }}</option>
+                    {% endfor %}
+                </select>
+            </form>
+        </div>
 
-<div class="city-select">
+        <div class="user-info">
+            <span>Welcome, <strong>{{ username }}</strong></span>
+            <a href="/logout"><button class="logout-btn">Logout</button></a>
+        </div>
+    </nav>
 
-<form method="GET" action="/dashboard">
+    <div class="main-container">
+        
+        <div class="dashboard-header">
+            <div>
+                <h1>Explore Cars</h1>
+                <p>Find the best deals based on market analysis</p>
+            </div>
+            <div id="compareCountBadge" style="display:none; background: var(--primary); color: white; padding: 5px 15px; border-radius: 20px; font-weight: 600;">
+                <span id="count">0</span> Cars Selected
+            </div>
+        </div>
 
-<select name="city" onchange="this.form.submit()">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="{{ category }}" style="margin-bottom: 20px; padding: 10px; border-radius: 8px;">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
 
-<option value="all">All Cities</option>
-<option value="mumbai">Mumbai</option>
-<option value="pune">Pune</option>
-<option value="newdelhi">New Delhi</option>
-<option value="delhincr">Delhi NCR</option>
-<option value="bangalore">Bangalore</option>
+        <div class="car-grid">
+            {% for car in cars %}
+            <div class="car-card" data-id="{{ car.id }}" data-city="{{ car.city_key }}" data-name="{{ car.name }}" data-image="{{ car.image }}">
+                <div class="car-image">
+                    {% if car.image == "N/A" or car.image == "" %}
+                        <a href="{{car.link}}" target="_blank">
+                        <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=500" alt="Car Placeholder">
+                        </a>
+                    {% else %}
+                        <a href="{{car.link}}" target="_blank">
+                        <img src="{{car.image}}">
+                        </a>
+                        
+                    {% endif %}
+                    <div class="car-badge">Verified</div>
+                </div>
+                <div class="car-content">
+                    <h3 class="car-title">{{ car.name }}</h3>
+                    
+                    <div class="car-meta">
+                        <div class="meta-item"><i class="fas fa-gauge"></i> {{ car.kilometer }}</div>
+                        <div class="meta-item"><i class="fas fa-gas-pump"></i> {{ car.fuel }}</div>
+                        <div class="meta-item"><i class="fas fa-cog"></i> {{ car.transmission }}</div>
+                        <div class="meta-item"><i class="fas fa-location-dot"></i> {{ car.location }}</div>
+                    </div>
 
-</select>
+                    <div class="price-section">
+                        <div class="listing-price">{{ car.price }}</div>
+                        <label class="compare-check">
+                            <input type="checkbox" onchange="toggleCompare('{{ car.id }}', '{{ car.city_key }}', this)">
+                            Compare
+                        </label>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
 
-</form>
+    <!-- Comparison Tray -->
+    <div class="compare-tray" id="compareTray">
+        <div class="tray-content">
+            <div style="font-weight: 700; color: var(--secondary);">Compare Cars</div>
+            <div class="selected-cars-list" id="trayList">
+                <!-- Selected car icons will appear here -->
+            </div>
+            <button class="compare-btn" onclick="goToCompare()">Compare Now</button>
+            <button class="logout-btn" style="background:#ccc; color:#333;" onclick="clearCompare()">Clear</button>
+        </div>
+    </div>
 
-</div>
+    <script>
+        let selectedCars = [];
 
-<div>
-Hi {{username}}
+        function toggleCompare(id, city, checkbox) {
+            if (checkbox.checked) {
+                if (selectedCars.length >= 3) {
+                    alert("You can compare up to 3 cars at a time.");
+                    checkbox.checked = false;
+                    return;
+                }
+                selectedCars.push({ id, city });
+            } else {
+                selectedCars = selectedCars.filter(c => c.id !== id || c.city !== city);
+            }
+            updateTray();
+        }
 
-<a href="/logout">
-<button class="logout">Logout</button>
-</a>
+        function updateTray() {
+            const tray = document.getElementById('compareTray');
+            const trayList = document.getElementById('trayList');
+            const badge = document.getElementById('compareCountBadge');
+            const countSpan = document.getElementById('count');
 
-</div>
+            if (selectedCars.length > 0) {
+                tray.classList.add('active');
+                badge.style.display = 'block';
+                countSpan.innerText = selectedCars.length;
+            } else {
+                tray.classList.remove('active');
+                badge.style.display = 'none';
+            }
 
-</div>
+            trayList.innerHTML = '';
+            selectedCars.forEach(car => {
+                // Find car card to get name/image (or just use placeholders)
+                const card = document.querySelector(`.car-card[data-id="${car.id}"][data-city="${car.city}"]`);
+                const name = card ? card.getAttribute('data-name') : 'Car';
+                const img = card ? card.getAttribute('data-image') : '';
 
-<div class="container">
+                const div = document.createElement('div');
+                div.className = 'selected-car-thumb';
+                div.title = name;
+                div.innerHTML = `<img src="${img}" onerror="this.src='https://via.placeholder.com/60x45?text=Car'">`;
+                trayList.appendChild(div);
+            });
+        }
 
-{% for car in cars %}
+        function clearCompare() {
+            selectedCars = [];
+            document.querySelectorAll('.compare-check input').forEach(i => i.checked = false);
+            updateTray();
+        }
 
-<div class="card">
-
-{% if car.image == "N/A" or car.image == "" %}
-
-<a href="{{car.link}}" target="_blank">
-<img src="https://cdn-icons-png.flaticon.com/512/3202/3202926.png">
-</a>
-
-{% else %}
-
-<a href="{{car.link}}" target="_blank">
-<img src="{{car.image}}">
-</a>
-
-{% endif %}
-
-<h3>{{car.name}}</h3>
-
-<p><b>Fuel:</b> {{car.fuel}}</p>
-
-<p><b>Transmission:</b> {{car.transmission}}</p>
-
-<p><b>KMs:</b> {{car.kilometer}}</p>
-
-<p><b>Location:</b> {{car.location}}</p>
-
-<p>{{car.emi}}</p>
-
-<p class="price">{{car.price}}</p>
-
-</div>
-
-{% endfor %}
-
-</div>
-
+        function goToCompare() {
+            if (selectedCars.length < 2) {
+                alert("Please select at least 2 cars to compare.");
+                return;
+            }
+            const ids = selectedCars.map(c => c.id).join(',');
+            const cities = selectedCars.map(c => c.city).join(',');
+            window.location.href = `/compare?ids=${ids}&cities=${cities}`;
+        }
+    </script>
 </body>
 </html>

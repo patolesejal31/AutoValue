@@ -1,50 +1,46 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-
-<title>CarBazaar Login</title>
-
-<link rel="stylesheet" href="/static/style.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AutoValue</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
 </head>
+<body class="auth-page">
 
-<body>
+    <div class="auth-card">
+        <h2>Auto<span>Value</span></h2>
+        <p style="text-align:center; color:#bdc3c7; margin-bottom:30px;">Get the Right Price</p>
 
-<div class="card">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="{{ category }}" style="text-align: center; margin-bottom: 20px;">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
 
-<h2>CarBazaar Login</h2>
+        <form method="POST" action="/login">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Enter username" required>
+            </div>
 
-{% with messages = get_flashed_messages(with_categories=true) %}
-{% for category,message in messages %}
-<p class="{{category}}">{{message}}</p>
-{% endfor %}
-{% endwith %}
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter password" required>
+            </div>
 
-<form method="POST">
+            <button type="submit" class="btn-primary">Sign In</button>
+        </form>
 
-<input type="text" name="username" placeholder="Username" required>
-
-<input type="password" name="password" placeholder="Password" required>
-
-<button type="submit">Login</button>
-
-</form>
-
-<div class="center">
-
-<p>New user?</p>
-
-<a href="/signup">Create Account</a>
-
-<br><br>
-
-<a href="/forgot">Forgot Password?</a>
-
-</div>
-
-</div>
+        <div class="auth-links">
+            <a href="/forgot">Forgot Password?</a><br><br>
+            Don't have an account? <a href="/signup">Sign Up Now</a>
+        </div>
+    </div>
 
 </body>
-
 </html>
